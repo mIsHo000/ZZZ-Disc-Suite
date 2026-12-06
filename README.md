@@ -4,6 +4,24 @@
 
 I made this because sorting a large Drive Disc inventory by hand gets tedious. I wanted to set my own priorities for the characters I actually use, evaluate discs consistently, and see the result while reviewing the inventory in-game rather than switching back and forth between windows.
 
+
+## Before you start — Required inventory export
+
+**You need a Hollow Archive inventory export before using ZZZ Disc Suite.**
+
+[Download Hollow Archive](https://github.com/davezli/hollow-archive/releases/latest)
+
+1. Scan your ZZZ account using Hollow Archive.
+2. Export your inventory as a ZOD JSON file.
+3. Open ZZZ Disc Manager and import the JSON file.
+4. Configure your presets and analysis settings.
+5. Run the analysis and export your decisions.
+6. Optionally, load the decisions in Suite and start Smart Auto for live in-game recommendations.
+
+Hollow Archive is a separate third-party tool and is not included in Disc Suite. Follow its own instructions and review its risks independently.
+
+Tesseract OCR is only required for Smart Auto, not for Disc Manager.
+
 ## What it does
 - Import a compatible Hollow Archive inventory JSON (Hollow Archive is a separate tool and is not included).
 - Configure character presets, 4-piece/2-piece set alternatives, owned/wanted preset groups and weighted stat priorities; use team context where supported.
