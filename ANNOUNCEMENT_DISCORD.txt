@@ -1,0 +1,11 @@
+Hey everyone! I'm looking for beta testers for **ZZZ Disc Suite**, a Drive Disc management tool I made for myself and wanted to share with other players.
+
+I got tired of sorting a large inventory manually, especially when a disc could be useful for several different agents. I wanted something that would let me define my own priorities, evaluate discs consistently, and see the recommendation while browsing them in-game.
+
+The tool lets you import a compatible Hollow Archive inventory, customize character presets and stat weights, group your owned/wanted agents, analyze discs and export the decisions. An optional Game Bar widget can then recognize the disc you're viewing using screen capture/OCR and show its verdict. You still decide what to lock or mark for discard; it does not press keys, click or dismantle anything.
+
+Everything is analyzed locally. The source is available for review, and you don't need to install developer tools. Optional online artwork/data requests go to community resources. Game Bar requires an optional beta publisher certificate; the guide explains it. This is unofficial, not endorsed by HoYoverse, and I can't guarantee anti-cheat/account safety.
+
+I'd appreciate feedback on installation, different resolutions, OCR errors and whether the analysis is actually useful. Please report bugs through GitHub Issues and read the guide before using the tool.
+
+Download / source / instructions: [GITHUB RELEASE LINK]

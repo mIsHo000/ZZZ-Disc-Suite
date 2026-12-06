@@ -1,0 +1,17 @@
+ZZZ DISC SUITE — BETA TERMS (AUTHOR-REVIEW DRAFT)
+
+Please read before installation. This unofficial community beta is intended for voluntary, non-commercial evaluation. The maintainer must approve these terms and confirm all third-party distribution obligations before public release.
+
+1. You may install and use this beta for evaluation. This does not grant rights to redistribute the proprietary components or use third-party content outside their licenses. Any separately published source-code license applies only to the material it expressly covers.
+2. Third-party components retain their own licenses, copyright notices and other rights. Microsoft UWP and Xbox Game Bar components are licensed, not sold. Microsoft is not the publisher or supporter of ZZZ Disc Suite. Use Microsoft components only as part of this application and in compliance with applicable terms; do not redistribute them standalone, remove notices, circumvent technical limitations or reverse engineer them except where permitted by applicable law or an applicable component license. Do not use Microsoft trademarks to suggest endorsement. Observe applicable export restrictions. These restrictions do not limit rights granted by open-source licenses for the components they cover, including applicable rights to replace or debug LGPL components.
+3. Applicable Microsoft component terms are available at:
+   https://github.com/microsoft/dotnet/blob/main/releases/UWP/LICENSE.TXT
+   https://www.nuget.org/packages/Microsoft.Gaming.XboxGameBar/7.3.2607010/License
+   Microsoft privacy statement: https://aka.ms/privacy
+   Refer to the accompanying Licenses/third-party notices and the exact terms of bundled components. Some Microsoft or other third-party software may have its own data-collection behavior.
+4. ZZZ Disc Suite is not affiliated with or approved by HoYoverse or Microsoft. You are responsible for complying with applicable game terms. There is no guarantee of anti-cheat compatibility, account safety, accuracy of recommendations, uninterrupted service or suitability for a particular purpose. Always review decisions before manually locking/discarding discs. Do not use the software to circumvent game or Windows security.
+5. The beta is supplied as-is, with all faults and without warranties to the extent allowed by applicable law. To the extent allowed by applicable law, the maintainer and Microsoft are not liable for indirect, incidental or consequential losses arising from beta use. Nothing in these terms excludes mandatory consumer protections, legal rights or liability that cannot lawfully be excluded.
+6. Privacy: inventory analysis and OCR are performed locally by the reviewed application code. Optional online artwork and effect-data requests contact third-party services. The optional Game Bar widget requires explicit consent and UAC before trusting the specified private beta publisher certificate. It can be declined. Consult the privacy and quick-start notes before use. Bug reports are voluntary; redact sensitive details.
+7. If you do not accept these terms, cancel installation. You can uninstall the beta, the optional widget and, if no longer required, the specific beta certificate; local data is retained unless you remove it.
+
+End of draft terms. The author must review and remove the draft label before public distribution. This text is not a legal opinion or a substitute for the actual component licenses.
