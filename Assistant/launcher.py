@@ -20,7 +20,28 @@ def main():
         gui_main()
     finally:k.CloseHandle(h)
 
+def build_smoke_test():
+    # Build-only test: no Tk window, no screen capture, no network.
+    if sys.stdout is None:sys.stdout=open(os.devnull,'w')
+    if sys.stderr is None:sys.stderr=open(os.devnull,'w')
+    from pathlib import Path
+    import cv2, dxcam, numpy as np
+    from PIL import Image
+    import tkinter
+    from overlay_core import ScreenGate
+    x=np.array([[[1,2,3]]],dtype=np.uint8)
+    assert cv2.cvtColor(x,cv2.COLOR_BGR2RGB).tolist()==[[[3,2,1]]]
+    ScreenGate()
+    Path(os.environ['ZZZ_BUILD_SMOKE']).write_text('OK',encoding='utf-8')
+
 if __name__=='__main__':
+    if sys.argv[1:]==['--build-smoke-test'] and os.environ.get('ZZZ_BUILD_SMOKE'):
+        try:build_smoke_test()
+        except Exception:
+            import traceback
+            from pathlib import Path
+            Path(os.environ['ZZZ_BUILD_SMOKE']).write_text(traceback.format_exc(),encoding='utf-8');sys.exit(1)
+        sys.exit(0)
     try:main()
     except Exception as e:
         import traceback

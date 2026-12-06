@@ -45,16 +45,18 @@ def client_image(im):
     raise ValueError(f'Unsupported image size {im.size}; expected 1600x900 client or 1604x947 reference window.')
 
 def find_tesseract(explicit=None):
-    from suite_storage import APP
-    bundled=APP/'OCR'/'tesseract.exe'
-    if bundled.is_file():
-        os.environ['TESSDATA_PREFIX']=str(bundled.parent/'tessdata')
-        return str(bundled)
     paths = [explicit,os.environ.get('TESSERACT_CMD'),shutil.which('tesseract'),
-             r'C:\Program Files\Tesseract-OCR\tesseract.exe',r'C:\Program Files (x86)\Tesseract-OCR\tesseract.exe']
+             str(Path(os.environ.get('ProgramFiles',r'C:\Program Files'))/'Tesseract-OCR'/'tesseract.exe'),
+             str(Path(os.environ.get('LOCALAPPDATA',''))/'Programs'/'Tesseract-OCR'/'tesseract.exe'),
+             r'C:\Program Files (x86)\Tesseract-OCR\tesseract.exe']
     for p in paths:
-        if p and Path(p).is_file(): return str(p)
-    raise RuntimeError('Tesseract OCR not found. Install Tesseract with English data or set TESSERACT_CMD.')
+        if p and Path(p).is_file():
+            exe=Path(p).resolve();data=exe.parent/'tessdata'
+            if (data/'eng.traineddata').is_file():
+                os.environ['TESSDATA_PREFIX']=str(data)
+                return str(exe)
+            if os.environ.get('TESSDATA_PREFIX') and (Path(os.environ['TESSDATA_PREFIX'])/'eng.traineddata').is_file():return str(exe)
+    raise RuntimeError('Tesseract OCR with English data not found. Use the OCR Engine panel or set TESSERACT_CMD and TESSDATA_PREFIX.')
 
 def ocr(im, exe):
     canvas = Image.new('L',(329,sum(y2-y1+8 for x1,y1,x2,y2 in BOXES)),255)

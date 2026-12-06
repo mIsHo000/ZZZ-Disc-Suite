@@ -8,9 +8,11 @@ The result is a local Windows app with a browser-based manager and an optional X
 
 **What it doesn't do:** it doesn't log into your account, read game memory, inject code into the game or send keyboard/mouse inputs in the reviewed source. It doesn't automatically lock or dismantle discs. The analysis is a recommendation, not an optimal loadout solver. The external inventory exporter is a separate project.
 
-The 0.1.2 baseline was tested on two different Windows laptops, including fullscreen 1080p on a second PC without the build tools. I'm looking for feedback on other GPUs, screen resolutions, UI scaling and general workflow. It's still a beta, so please check every recommendation before acting on it.
+Earlier beta versions were tested on two different Windows laptops, including fullscreen 1080p on a second PC without the build tools. I'm looking for feedback on other GPUs, screen resolutions, UI scaling and general workflow. It's still a beta, so please check every recommendation before acting on it.
 
 I've made the source available for inspection because I understand why people would be cautious about downloading an executable from a stranger. The optional Game Bar widget uses a private beta publisher certificate, which is explained in the installation guide. This is not an official HoYoverse tool, and I cannot promise it is risk-free for your account. Optional external artwork/data requests are disclosed in the privacy notes.
+
+Smart Auto requires a separate Tesseract OCR installation; the browser-based Manager does not.
 
 **Download, source and instructions:** [GITHUB RELEASE LINK]
 

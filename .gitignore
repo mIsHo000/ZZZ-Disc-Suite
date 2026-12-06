@@ -24,3 +24,5 @@ venv/
 .env
 .env.*
 *.zip
+
+ReleaseEvidence*/

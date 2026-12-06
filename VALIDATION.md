@@ -22,3 +22,11 @@
 
 ## 0.1.3 public-distribution candidate, 2026-12-06
 Local source tests: 91 total, 90 passed, 1 skipped (Windows-only PowerShell 5.1 argument marshaling). Includes five new synthetic-manifest tests of the public guard: valid Native dependency, missing Native dependency, required Debug, unused Debug, and JIT runtime rejection. This is not an actual UWP Native compile, signed MSIX verification or Windows installation test. The proposed terms/license page is untested in Inno Setup and requires author review. The previous Windows result for 0.1.2 does not certify 0.1.3.
+
+
+## 0.1.4 distribution candidate
+- User reported 0.1.3 worked on ASUS, including widget installation and several dozen in-game disc reads; Suite title-bar controls sometimes did not respond. Root cause not reproduced.
+- Source tests: 95 total, 94 passed, one skipped (Windows PowerShell 5.1). Capture worker tests cover nonblocking poll, focus change, session invalidation and valid frame delivery. Existing selection and OCR logic regression tests pass.
+- Windows-only build smoke test added; it checks frozen imports and RGB conversion after removing the optional FFmpeg video plugin. It does not exercise DXGI, actual Windows title-bar events, OCR, UWP or Inno.
+- Retest on ASUS: fresh installation, separately install Tesseract with English data, install/update widget, open browser manager, import/export, Smart Auto, fullscreen 1080p, minimize/restore/maximize/close while idle and active, process cleanup. Check real final binary manifests and license notices before public distribution.
+- Tesseract is no longer bundled. This reduces redistribution scope but adds a separate user-installed prerequisite for Smart Auto.

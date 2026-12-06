@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3" xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest" IgnorableNamespaces="uap uap3 mp">
-  <Identity Name="ZZZDiscAssistant.GameBarBeta" Publisher="CN=ZZZDiscAssistantLocal" Version="0.6.6.0" />
+  <Identity Name="ZZZDiscAssistant.GameBarBeta" Publisher="CN=ZZZDiscAssistantLocal" Version="0.6.7.0" />
   <mp:PhoneIdentity PhoneProductId="3742809d-2054-498e-a751-362362875ef8" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
   <Properties><DisplayName>ZZZ Disc Assistant (Beta)</DisplayName><PublisherDisplayName>ZZZ Disc Suite Beta</PublisherDisplayName><Logo>Assets\StoreLogo.png</Logo></Properties>
   <Dependencies><TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" /></Dependencies>

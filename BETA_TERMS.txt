@@ -14,4 +14,14 @@ Please read before installation. This unofficial community beta is intended for 
 6. Privacy: inventory analysis and OCR are performed locally by the reviewed application code. Optional online artwork and effect-data requests contact third-party services. The optional Game Bar widget requires explicit consent and UAC before trusting the specified private beta publisher certificate. It can be declined. Consult the privacy and quick-start notes before use. Bug reports are voluntary; redact sensitive details.
 7. If you do not accept these terms, cancel installation. You can uninstall the beta, the optional widget and, if no longer required, the specific beta certificate; local data is retained unless you remove it.
 
+8. The optional OCR engine is not bundled. If you choose to install Tesseract separately, obtain it through the project-referenced Windows distribution and review its own terms. Suite does not automatically download or execute the third-party installer.
+
+ZZZ Disc Suite — Disclaimer & Copyright Notice
+
+ZZZ Disc Suite is a free, non-commercial, unofficial fan-made project.
+Zenless Zone Zero, characters, artwork, icons, game data and associated intellectual property belong to miHoYo, HoYoverse, COGNOSPHERE and their respective rights holders.
+This project is not affiliated with, endorsed by, or sponsored by HoYoverse or Microsoft.
+Third-party assets are excluded from any license applying to original application source code. Online artwork can be disabled in Disc Manager settings. GachaBase and other external data sources retain their respective rights; attribution does not itself grant permission. The software does not claim ownership of those assets.
+Rights holders may contact the maintainer through the project repository about specific assets. No anti-cheat approval or account safety is guaranteed.
+
 End of draft terms. The author must review and remove the draft label before public distribution. This text is not a legal opinion or a substitute for the actual component licenses.

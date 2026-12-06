@@ -1,5 +1,5 @@
-Pillow>=10,<15
-numpy
-opencv-python-headless
-dxcam
-pyinstaller>=6.15,<7
+Pillow==13.0.0
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+dxcam==0.3.0
+pyinstaller==6.22.3

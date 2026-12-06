@@ -1,3 +1,18 @@
+# 0.1.5 — OCR setup usability
+
+- OCR Engine status and setup instructions with direct Tesseract 5.5.3 x64 download and release page.
+- Background OCR check at startup and on demand; verifies version and English data.
+- Custom executable selection; decisions can be loaded before OCR is ready.
+- Rename Stop to Stop Smart Auto.
+- Preserve widget package 0.6.7.0, capture worker and manager logic.
+
+# 0.1.4 — distribution candidate
+- Background capture with stale-frame/session invalidation; UI thread no longer waits for screen capture/normalization/gate.
+- Separate OCR prerequisite; remove obsolete bundled OCR and FFmpeg plugin on upgrade.
+- Frozen-runtime smoke test, exact tested top-level Python package pins, copy restored NuGet notices, copyright notice and draft terms.
+- One-click build and evidence scripts. Widget version 0.6.7.0; retain .NET Native and certificate.
+- Native Windows validation pending.
+
 # 0.1.3 — public distribution candidate (not Windows-tested)
 - Build UWP in normal Release .NET Native configuration; reject Debug/JIT framework dependencies.
 - Increment widget version to 0.6.6.0 and installer version to 0.1.3.

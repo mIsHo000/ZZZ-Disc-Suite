@@ -4,6 +4,7 @@ from types import SimpleNamespace
 from PIL import Image
 from overlay_core import ScreenGate, Selection, fingerprint, ANCHORS
 from gui import App, Capture
+from capture_worker import CaptureWorker
 
 class FlickerTests(unittest.TestCase):
     def setUp(self):
@@ -39,6 +40,9 @@ class FlickerTests(unittest.TestCase):
         a.last_backend='GDI';a.last_capture_info=None;a.capture_status=Mock();a.last_slow_log=0;a.gate=self.gate;a.selection=Selection();a.tracker=a.selection.tracker
         a.selection.observe(r,self.ref);a.selection.observe(r,self.ref);a.tracker.begin()
         a.last_result={'verdict':'GREAT'};a.selection.remember(a.last_result);a.visible=True;a.bridge=Mock();a.future=None
+        worker=CaptureWorker.__new__(CaptureWorker);worker.capture=a.capture;worker.gate=a.gate;worker.win=a.win;worker.clock=__import__('time').monotonic;worker.com_initialized=True;worker.expired=False;worker.changed=False
+        worker.poll=lambda region: worker._read(region,0)[2] if region else None
+        a.capture_worker=worker
         a.last_diag='';a.last_status='';a.status=Mock();a.last=Mock();a.overlay=Mock();a.index=Mock();a.pool=Mock();a.exe='tesseract'
         return a
     def test_feedback_loop_retains_and_heartbeat(self):

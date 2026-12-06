@@ -1,13 +1,7 @@
-# Public-distribution candidate — Beta 0.1.3 (NOT yet released)
+# ZZZ Disc Suite — Beta 0.1.5 distribution candidate
 
-Beta 0.1.2 is the version actually tested on MSI and ASUS. This candidate changes only UWP compilation to .NET Native, package/installer versions and a fail-closed framework guard. It is not a Windows-tested release. Do not distribute any installer until the author checklist is complete. A successful build is not permission to redistribute bundled binaries.
+0.1.3 was reported working on ASUS, including in-game Game Bar OCR. 0.1.4 moves capture off the Tk thread, removes the optional FFmpeg video DLL, stops redistributing Tesseract DLLs, copies restored NuGet notices, and adds a one-click build. 0.1.4 was reported working on ASUS, including the window fixes. 0.1.5 adds an OCR setup panel, direct download, asynchronous verification and custom executable selection. No changes to analysis or manager algorithms.
 
-Build on the original MSI Windows user account. Keep `Signing`, `Build` and `Release` from the existing builder; do not export the signing key. Keep a backup of the working 0.1.2 sources. From this candidate folder:
+Build on original MSI account with existing signing key, Windows SDK 10.0.26100.0, Visual Studio UWP/.NET Native tools, x64 Python and Inno Setup 6/7. Keep Build, Signing and Release. Double-click Build_Beta.bat. Output: Release/ZZZ_Disc_Suite_Beta_0.1.5_Setup.exe. Widget version 0.6.7.0. Collect_Release_Evidence.bat produces a new timestamped ReleaseEvidence_0.1.5_* folder. Preserve the existing signing identity. No Tesseract installation needed to build; Smart Auto needs an independently installed Tesseract with English data. Installer removes obsolete bundled OCR from the Suite app directory on upgrade; user data is not removed.
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Build_Beta.ps1
-```
-
-Expected installer: `Release\ZZZ_Disc_Suite_Beta_0.1.3_Setup.exe`. Widget version: 0.6.6.0. If the .NET Native compiler or manifest/guard fails, do not disable the guard or revert to Debug for public distribution. Preserve the error. This candidate does not change analysis, OCR or the manager UI. The 0.1.2 source and tests remain separately available for comparison. The legacy README and THIRD_PARTY are preserved for reference except for the candidate-specific notice.
-
-The installer displays the proposed `BETA_TERMS.txt` on its license page; this text is explicitly an author-review draft. Test the installer with the draft, but before public distribution approve/revise the terms, remove the draft label and verify the actual third-party conditions. This is not a legal approval.
+Read TESTER_README.md, BETA_TERMS.txt, COPYRIGHT_NOTICE.txt and THIRD_PARTY.md. This is a candidate: Windows build, frozen smoke test, installation, UI close/minimize responsiveness and OCR with external Tesseract must be tested. The terms remain subject to author approval and third-party rights are not guaranteed. Do not publish private signing keys, data, Build or Release folders as source.

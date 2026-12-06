@@ -21,7 +21,7 @@ PACKAGE_NAME = 'ZZZDiscAssistant.GameBarBeta'
 PUBLISHER = 'CN=ZZZDiscAssistantLocal'
 # Existing Beta 0.1.0 public certificate (not a private key). Do not silently rotate.
 EXPECTED_THUMBPRINT = '98107FD525372A93D7EF7B987ECBCFFAFCA04985'
-PACKAGE_VERSION = '0.6.6.0'
+PACKAGE_VERSION = '0.6.7.0'
 
 
 def encoded(command):

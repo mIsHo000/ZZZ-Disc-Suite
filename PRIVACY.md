@@ -7,4 +7,6 @@
 - The optional Game Bar widget uses a self-signed developer certificate, not a public CA code-signing certificate. Installation asks for consent and UAC to trust the pinned certificate in LocalMachine TrustedPeople; the app otherwise runs as the normal user. The installer itself is unsigned unless release notes specifically report a separate signature. Never turn off security protections.
 - Feedback is voluntary. GitHub Issues are public; redact your name, home directory, user/SID, UID, account details, secret session URLs, full inventory and unrelated screenshots. No login credentials or private keys should ever be shared. Security concerns should be reported privately where the repository provides a private reporting channel.
 
-This statement describes the inspected 0.1.2 first-party source and unchanged behavior intended for the public candidate; it is not a formal privacy/legal or malware audit.
+This statement describes the reviewed baseline and intended behavior of 0.1.5; it is not a formal privacy/legal or malware audit.
+
+The external Tesseract installer is opened only on request; Suite does not bundle it.

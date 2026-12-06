@@ -1,7 +1,6 @@
 ﻿
 [CmdletBinding()]
 param(
-    [string]$OcrDir = "$env:ProgramFiles\Tesseract-OCR",
     [string]$InnoCompiler = "",
     [string]$Python = "py.exe"
 )
@@ -71,14 +70,6 @@ if (-not $InnoCompiler -or -not (Test-Path -LiteralPath $InnoCompiler)) {
 }
 
 Write-Host "Using Inno Setup: $InnoCompiler" -ForegroundColor Cyan
-
-# Check Tesseract
-if (
-    -not (Test-Path "$OcrDir\tesseract.exe") -or
-    -not (Test-Path "$OcrDir\tessdata\eng.traineddata")
-) {
-    throw 'The build PC needs Tesseract x64 and English data; set -OcrDir if needed.'
-}
 
 # Prepare build directories
 New-Item -ItemType Directory -Force $work, $out, $signDir | Out-Null
@@ -171,40 +162,21 @@ finally {
 
 Copy-Item "$work\Dist\ZZZDiscSuite\*" $stage -Recurse -Force
 
-# Bundle OCR
-Write-Host "`n[3/7] Packaging Tesseract OCR..." -ForegroundColor Cyan
-
-$ocr = Join-Path $stage 'OCR'
-
-New-Item -ItemType Directory -Force "$ocr\tessdata" | Out-Null
-
-Copy-Item "$OcrDir\tesseract.exe" $ocr
-
-Get-ChildItem -LiteralPath $OcrDir -File -Filter '*.dll' |
-    Copy-Item -Destination $ocr
-
-Copy-Item "$OcrDir\tessdata\eng.traineddata" "$ocr\tessdata"
-
-Get-ChildItem -LiteralPath $OcrDir -File |
-    Where-Object {
-        $_.Name -match 'license|notice|copying|authors|readme'
-    } |
-    Copy-Item -Destination $ocr
-
-foreach ($name in @('doc', 'docs', 'licenses', 'share')) {
-    if (Test-Path "$OcrDir\$name") {
-        Copy-Item "$OcrDir\$name" $ocr -Recurse
-    }
-}
-
-Run "$ocr\tesseract.exe" @('--version')
-
-Run "$ocr\tesseract.exe" @(
-    '--tessdata-dir',
-    "$ocr\tessdata",
-    '--list-langs'
-)
-
+# No third-party OCR binaries are redistributed. Remove the optional video plugin
+# from the freshly staged OpenCV wheel; DXcam needs RGB conversion, not VideoIO.
+Write-Host "`n[3/7] Trimming unused video components and testing frozen runtime..." -ForegroundColor Cyan
+Get-ChildItem -LiteralPath $stage -Recurse -File | Where-Object {
+    $_.Name -match '^opencv_videoio_ffmpeg.*\.dll$'
+} | ForEach-Object { Write-Host "Removing $($_.Name)"; Remove-Item -LiteralPath $_.FullName -Force }
+$remaining = @(Get-ChildItem -LiteralPath $stage -Recurse -File | Where-Object {$_.Name -match 'ffmpeg|^av(codec|format|util|device|filter).*\.dll$|^sw(scale|resample).*\.dll$' -and $_.Extension -in '.dll','.pyd','.exe'})
+if ($remaining.Count) { throw 'Unexpected FFmpeg binary remains in Stage; review before packaging.' }
+$smoke = Join-Path $work 'frozen-smoke.txt'
+if (Test-Path -LiteralPath $smoke) { Remove-Item -LiteralPath $smoke -Force }
+$env:ZZZ_BUILD_SMOKE = $smoke
+try {
+    $process = Start-Process -FilePath "$stage\ZZZDiscSuite.exe" -ArgumentList '--build-smoke-test' -PassThru -Wait
+    if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $smoke) -or (Get-Content -LiteralPath $smoke -Raw).Trim() -ne 'OK') { throw "Frozen runtime smoke test failed. Inspect $smoke." }
+} finally { Remove-Item Env:ZZZ_BUILD_SMOKE -ErrorAction SilentlyContinue }
 # Collect third-party licenses
 Write-Host "`n[4/7] Collecting third-party licenses..." -ForegroundColor Cyan
 
@@ -252,6 +224,7 @@ if ($pythonLicense -and (Test-Path -LiteralPath $pythonLicense)) {
 }
 
 Copy-Item "$root\THIRD_PARTY.md" $licenses
+Copy-Item "$root\COPYRIGHT_NOTICE.txt" "$stage\Copyright.txt"
 
 # Build UWP Game Bar widget
 Write-Host "`n[5/7] Building Game Bar widget..." -ForegroundColor Cyan
@@ -340,6 +313,29 @@ $certificateHash = (Get-FileHash "$gb\BetaPublisher.cer" -Algorithm SHA256).Hash
     "Certificate SHA256: $certificateHash"
 ) | Set-Content "$gb\Release-fingerprints.txt" -Encoding UTF8
 
+# Copy notices from the exact restored NuGet packages, not SDK directories.
+$assetsFile = Join-Path $root 'Widget\DiscWidget\obj\project.assets.json'
+if (-not (Test-Path -LiteralPath $assetsFile)) { throw 'Missing NuGet restore metadata.' }
+$assets = Get-Content -LiteralPath $assetsFile -Raw | ConvertFrom-Json
+$nugetLicenses = Join-Path $licenses 'NuGet'
+New-Item -ItemType Directory -Force $nugetLicenses | Out-Null
+foreach ($lib in $assets.libraries.PSObject.Properties) {
+    if ($lib.Value.type -ne 'package' -or $lib.Name -notmatch '^[A-Za-z0-9._-]+/[A-Za-z0-9._+-]+$') { continue }
+    foreach ($cache in $assets.packageFolders.PSObject.Properties.Name) {
+        $pkgPath = Join-Path $cache $lib.Value.path
+        if (-not (Test-Path -LiteralPath $pkgPath)) { continue }
+        $dest = Join-Path $nugetLicenses ($lib.Name.Replace('/','_'))
+        Get-ChildItem -LiteralPath $pkgPath -Recurse -File | Where-Object {
+            $_.Name -match 'license|notice|redist|distributable|copying|\.nuspec$' -and $_.Length -lt 5000000 -and $_.Extension -in '.txt','.md','.html','.htm','.xml','.nuspec','.rtf',''
+        } | ForEach-Object {
+            $rel = $_.FullName.Substring($pkgPath.Length+1)
+            $target = Join-Path $dest $rel
+            New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null
+            Copy-Item -LiteralPath $_.FullName -Destination $target -Force
+        }
+        break
+    }
+}
 # Verify the actual packaged manifest and all offline framework dependencies
 # before building the installer. Missing dependencies are a build error.
 Run $py @("$root\Assistant\widget_install.py", '--validate-bundle', $gb)
@@ -357,7 +353,7 @@ Run $InnoCompiler @(
     "$root\Installer.iss"
 )
 
-Get-ChildItem $out -Filter 'ZZZ_Disc_Suite_Beta_0.1.3_Setup.exe' |
+Get-ChildItem $out -Filter 'ZZZ_Disc_Suite_Beta_0.1.5_Setup.exe' |
     Get-FileHash -Algorithm SHA256 |
     Format-List
 

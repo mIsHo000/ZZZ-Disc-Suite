@@ -8,4 +8,6 @@ Everything is analyzed locally. The source is available for review, and you don'
 
 I'd appreciate feedback on installation, different resolutions, OCR errors and whether the analysis is actually useful. Please report bugs through GitHub Issues and read the guide before using the tool.
 
+Smart Auto needs a separate Tesseract OCR installation; the Manager does not.
+
 Download / source / instructions: [GITHUB RELEASE LINK]

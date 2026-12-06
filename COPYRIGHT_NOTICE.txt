@@ -1,0 +1,7 @@
+ZZZ Disc Suite — Disclaimer & Copyright Notice
+
+ZZZ Disc Suite is a free, non-commercial, unofficial fan-made project.
+Zenless Zone Zero, characters, artwork, icons, game data and associated intellectual property belong to miHoYo, HoYoverse, COGNOSPHERE and their respective rights holders.
+This project is not affiliated with, endorsed by, or sponsored by HoYoverse or Microsoft.
+Third-party assets are excluded from any license applying to original application source code. Online artwork can be disabled in Disc Manager settings. GachaBase and other external data sources retain their respective rights; attribution does not itself grant permission. The software does not claim ownership of those assets.
+Rights holders may contact the maintainer through the project repository about specific assets. No anti-cheat approval or account safety is guaranteed.

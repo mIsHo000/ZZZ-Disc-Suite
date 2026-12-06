@@ -7,7 +7,7 @@
 [Setup]
 AppId=ZZZDiscSuiteBeta
 AppName=ZZZ Disc Suite (Beta)
-AppVersion=0.1.3
+AppVersion=0.1.5
 AppPublisher=ZZZ Disc Suite
 DefaultDirName={localappdata}\ZZZDiscSuite\App
 DisableDirPage=yes
@@ -17,7 +17,7 @@ ArchitecturesAllowed=x64os
 ArchitecturesInstallIn64BitMode=x64os
 MinVersion=10.0.19041
 OutputDir={#OutputDir}
-OutputBaseFilename=ZZZ_Disc_Suite_Beta_0.1.3_Setup
+OutputBaseFilename=ZZZ_Disc_Suite_Beta_0.1.5_Setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -25,6 +25,9 @@ LicenseFile=BETA_TERMS.txt
 UninstallDisplayIcon={app}\ZZZDiscSuite.exe
 CloseApplications=yes
 [InstallDelete]
+; Remove obsolete bundled OCR and optional FFmpeg video plugin from previous Suite installs.
+Type: filesandordirs; Name: "{app}\OCR"
+Type: files; Name: "{app}\_internal\cv2\opencv_videoio_ffmpeg*.dll"
 ; Replace only staged widget artifacts; do not touch Data or registered packages.
 Type: filesandordirs; Name: "{app}\GameBar\Dependencies"
 Type: files; Name: "{app}\GameBar\DiscWidget.msix"
@@ -38,4 +41,5 @@ Name: "{autodesktop}\ZZZ Disc Suite"; Filename: "{app}\ZZZDiscSuite.exe"; Workin
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"; Flags: unchecked
 [Run]
+Filename: "https://github.com/tesseract-ocr/tesseract/releases/download/5.5.3/tesseract-ocr-w64-setup-5.5.3.20260724.exe"; Description: "Download Tesseract OCR 5.5.3 x64 (required only for Smart Auto)"; Flags: shellexec postinstall skipifsilent unchecked
 Filename: "{app}\ZZZDiscSuite.exe"; Description: "Launch ZZZ Disc Suite"; Flags: nowait postinstall skipifsilent
