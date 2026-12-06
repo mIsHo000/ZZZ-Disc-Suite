@@ -14,6 +14,6 @@ I've made the source available for inspection because I understand why people wo
 
 Smart Auto requires a separate Tesseract OCR installation; the browser-based Manager does not.
 
-**Download, source and instructions:** [GITHUB RELEASE LINK]
+**Download, source and instructions:** https://github.com/mIsHo000/ZZZ-Disc-Suite/releases
 
 Bug reports and suggestions are welcome through GitHub Issues. Please include the version, resolution and display mode, but redact personal information and don't post your full inventory or account details.

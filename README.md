@@ -14,7 +14,7 @@ I made this because sorting a large Drive Disc inventory by hand gets tedious. I
 The browser UI is local; it is not a hosted service. No HoYoverse account login is needed by Disc Suite. Optional artwork and game-data refresh requests use third-party sites. See [PRIVACY.md](PRIVACY.md).
 
 ## Download and setup
-**Version 0.1.5 — beta.** Download the Windows x64 setup from [Releases](../../releases) when available. Verify the SHA-256 and read [QUICK_START.md](QUICK_START.md). The optional live overlay requires a separate Tesseract OCR installation; the Manager works without it. The installer is unsigned; the optional Game Bar widget uses a self-signed publisher certificate and explicit consent. Source is provided for inspection, not as a guarantee of binary safety or game-policy compliance.
+**Version 0.1.5 — beta.** Download the Windows x64 setup from [Releases](../../releases). Verify the SHA-256 and read [QUICK_START.md](QUICK_START.md). The optional live overlay requires a separate Tesseract OCR installation; the Manager works without it. The installer is unsigned; the optional Game Bar widget uses a self-signed publisher certificate and explicit consent. Source is provided for inspection, not as a guarantee of binary safety or game-policy compliance.
 
 ## Compatibility
 Windows 10/11 x64 (Windows build 19041 or newer); English game UI; designed for 16:9 at 900p, 1080p, 1440p or 2160p. Fullscreen 1080p with Game Bar has been tested on an RTX 3080 laptop in earlier beta testing. Other modes/resolutions and hardware need broader testing. Native overlay is intended for windowed mode. Game patches may change inventory layout and break OCR. S-rank discs are supported; unknown sets or ambiguous results must be reviewed manually. This is a rule-based evaluator, not a full build/DPS optimizer.
@@ -25,4 +25,4 @@ Use GitHub Issues and [BUG_REPORT.md](BUG_REPORT.md). Include release version, W
 ## Important
 This is an unofficial fan-made project, not affiliated with or approved by HoYoverse or Microsoft. No guarantee of account safety or anti-cheat compatibility is made. Read the game's terms and fair-play rules before use. Never disable anti-cheat or Windows security. Always inspect recommendations before changing or dismantling a disc. Third-party names, artwork and data belong to their respective owners; see [CREDITS.md](CREDITS.md). Source licensing is stated separately by the author; do not assume an open-source license just because code is visible.
 
-For source reviewers of this draft: the proposed beta terms are in `BETA_TERMS.txt`; the maintainer must approve them and clear redistribution rights before publishing a binary. Build recipe: [BUILDING.md](BUILDING.md).
+Read the [beta terms](BETA_TERMS.txt) and [third-party notices](THIRD_PARTY.md). Build recipe: [BUILDING.md](BUILDING.md).

@@ -1,6 +1,6 @@
-ZZZ DISC SUITE — BETA TERMS (AUTHOR-REVIEW DRAFT)
+﻿ZZZ DISC SUITE — BETA TERMS
 
-Please read before installation. This unofficial community beta is intended for voluntary, non-commercial evaluation. The maintainer must approve these terms and confirm all third-party distribution obligations before public release.
+Please read before installation. This unofficial community beta is intended for voluntary, non-commercial evaluation.
 
 1. You may install and use this beta for evaluation. This does not grant rights to redistribute the proprietary components or use third-party content outside their licenses. Any separately published source-code license applies only to the material it expressly covers.
 2. Third-party components retain their own licenses, copyright notices and other rights. Microsoft UWP and Xbox Game Bar components are licensed, not sold. Microsoft is not the publisher or supporter of ZZZ Disc Suite. Use Microsoft components only as part of this application and in compliance with applicable terms; do not redistribute them standalone, remove notices, circumvent technical limitations or reverse engineer them except where permitted by applicable law or an applicable component license. Do not use Microsoft trademarks to suggest endorsement. Observe applicable export restrictions. These restrictions do not limit rights granted by open-source licenses for the components they cover, including applicable rights to replace or debug LGPL components.
@@ -22,6 +22,6 @@ ZZZ Disc Suite is a free, non-commercial, unofficial fan-made project.
 Zenless Zone Zero, characters, artwork, icons, game data and associated intellectual property belong to miHoYo, HoYoverse, COGNOSPHERE and their respective rights holders.
 This project is not affiliated with, endorsed by, or sponsored by HoYoverse or Microsoft.
 Third-party assets are excluded from any license applying to original application source code. Online artwork can be disabled in Disc Manager settings. GachaBase and other external data sources retain their respective rights; attribution does not itself grant permission. The software does not claim ownership of those assets.
-Rights holders may contact the maintainer through the project repository about specific assets. No anti-cheat approval or account safety is guaranteed.
+Rights holders may contact the maintainer through the project repository (https://github.com/mIsHo000/ZZZ-Disc-Suite) about specific assets. No anti-cheat approval or account safety is guaranteed.
 
-End of draft terms. The author must review and remove the draft label before public distribution. This text is not a legal opinion or a substitute for the actual component licenses.
+These terms do not replace the applicable component licenses.

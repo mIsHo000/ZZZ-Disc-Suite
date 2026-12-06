@@ -10,4 +10,4 @@ I'd appreciate feedback on installation, different resolutions, OCR errors and w
 
 Smart Auto needs a separate Tesseract OCR installation; the Manager does not.
 
-Download / source / instructions: [GITHUB RELEASE LINK]
+Download / source / instructions: https://github.com/mIsHo000/ZZZ-Disc-Suite/releases

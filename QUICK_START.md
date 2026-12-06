@@ -18,7 +18,7 @@ First configure **OCR Engine** in Suite. OCR reads disc stats from the screen lo
 
 Press **Win+G**, open **ZZZ Disc Assistant (Beta)** from the widget menu and pin it. Keep the widget away from the right-hand disc details panel. Unpin the old GameBarDemo widget if present. In Suite, select Game Bar and click **Start Smart Auto**. Return to the game and open Drive Disc Storage (B). Browse discs manually. The widget shows a recommendation when the visible disc matches the exported decision. If it says no match, ambiguous or unreadable, do not assume the disc is safe to discard. The tool does not send game inputs.
 
-**Native window:** select Native window if you do not want the optional certificate or widget. Intended for windowed game mode. Click Start Smart Auto after loading decisions. Alt+Tab to Suite and click Stop to end the capture session.
+**Native window:** select Native window if you do not want the optional certificate or widget. Intended for windowed game mode. Click Start Smart Auto after loading decisions. Alt+Tab to Suite and click Stop Smart Auto to end the capture session.
 
 ## 4. Back up, troubleshoot and remove
 - Save project makes a separate backup. `Open data folder` opens `%LOCALAPPDATA%\ZZZDiscSuite\Data` (Imports, Projects, Exports, Logs, Diagnostics). Autosave and latest decisions are overwritten; keep backups of important projects.
