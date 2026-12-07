@@ -18,13 +18,15 @@ namespace DiscWidget
         private string currentVerdict, currentIdentity, currentDetail;
         private const long TimeoutMs = 1000;
         private double lastValidTimestamp;
+        private const string StateFileName = "widget-state-v1.json";
+        private long nextStateWrite;
         private const string FileName = "disc-verdict-v1.json";
         public VerdictPage()
         {
             InitializeComponent();
-            timer.Tick += (s, e) => ReadMailbox();
-            Loaded += (s, e) => { Clear(); ReadMailbox(); timer.Start(); };
-            Unloaded += (s, e) => { timer.Stop(); Clear(); };
+            timer.Tick += (s, e) => { PublishState(); ReadMailbox(); };
+            Loaded += (s, e) => { Clear(); nextStateWrite = 0; PublishState(); ReadMailbox(); timer.Start(); };
+            Unloaded += (s, e) => { timer.Stop(); Clear(); RemoveState(); };
         }
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
@@ -34,8 +36,36 @@ namespace DiscWidget
         }
         protected override void OnNavigatedFrom(NavigationEventArgs e)
         {
-            timer.Stop(); Clear(); widget = null;
+            timer.Stop(); Clear(); RemoveState(); widget = null;
             base.OnNavigatedFrom(e);
+        }
+        // A separate local heartbeat reports only the Game Bar settings, never disc data.
+        private void PublishState()
+        {
+            if (widget == null) return;
+            long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            if (now < nextStateWrite && now >= nextStateWrite - 1000) return;
+            nextStateWrite = now + 1000;
+            try
+            {
+                var state = new JsonObject();
+                state["version"] = JsonValue.CreateNumberValue(1);
+                state["timestamp_ms"] = JsonValue.CreateNumberValue(now);
+                state["click_through"] = JsonValue.CreateBooleanValue(widget.ClickThroughEnabled);
+                state["pinned"] = JsonValue.CreateBooleanValue(widget.Pinned);
+                string path = Path.Combine(ApplicationData.Current.LocalFolder.Path, StateFileName);
+                // A concurrent partial read is treated as unknown by Suite, never ready.
+                byte[] bytes = System.Text.Encoding.UTF8.GetBytes(state.Stringify());
+                using (var stream = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete))
+                    stream.Write(bytes, 0, bytes.Length);
+            }
+            catch (Exception) { } // Reporting must not interrupt verdict rendering.
+        }
+        private void RemoveState()
+        {
+            if (widget == null) return;
+            try { File.Delete(Path.Combine(ApplicationData.Current.LocalFolder.Path, StateFileName)); }
+            catch (Exception) { } // Expiry handles abrupt closure or a busy file.
         }
         private void Clear(string reason = "Lifecycle")
         {

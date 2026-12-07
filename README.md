@@ -1,46 +1,58 @@
-# ZZZ Disc Suite — community beta
+![ZZZ Disc Suite — local Drive Disc analysis](docs/art/hero.svg)
 
-**A local Drive Disc analysis and inventory-review helper for Zenless Zone Zero.**
+[**Download for Windows**](https://github.com/mIsHo000/ZZZ-Disc-Suite/releases) · [Quick Start](QUICK_START.md) · [Changelog](CHANGELOG.md) · [Report a bug](https://github.com/mIsHo000/ZZZ-Disc-Suite/issues)
 
-I made this because sorting a large Drive Disc inventory by hand gets tedious. I wanted to set my own priorities for the characters I actually use, evaluate discs consistently, and see the result while reviewing the inventory in-game rather than switching back and forth between windows.
+# ZZZ Disc Suite
 
+A free, non-commercial, unofficial local Drive Disc analysis and inventory-review helper for Zenless Zone Zero. I made it because sorting hundreds of discs by hand gets tedious. Define your own priorities, evaluate your inventory consistently, and see recommendations while browsing discs in-game.
 
-## Before you start — Required inventory export
+> [!IMPORTANT]
+> **Hollow Archive is required for the initial inventory export.** [Download Hollow Archive](https://github.com/davezli/hollow-archive/releases/latest), scan your inventory and export a ZOD JSON file. It is a separate third-party tool, not included or controlled by Disc Suite. Review its documentation and risks independently. Tesseract OCR is only required for Smart Auto, not for Disc Manager.
 
-**You need a Hollow Archive inventory export before using ZZZ Disc Suite.**
+## Get started
 
-[Download Hollow Archive](https://github.com/davezli/hollow-archive/releases/latest)
+![Get started](docs/art/setup.svg)
 
-1. Scan your ZZZ account using Hollow Archive.
-2. Export your inventory as a ZOD JSON file.
-3. Open ZZZ Disc Manager and import the JSON file.
-4. Configure your presets and analysis settings.
-5. Run the analysis and export your decisions.
-6. Optionally, load the decisions in Suite and start Smart Auto for live in-game recommendations.
+![Workflow](docs/art/workflow.svg)
 
-Hollow Archive is a separate third-party tool and is not included in Disc Suite. Follow its own instructions and review its risks independently.
+1. Download the Windows x64 installer from [Releases](https://github.com/mIsHo000/ZZZ-Disc-Suite/releases) and verify its SHA-256 against the release checksum.
+2. Export a ZOD inventory JSON using Hollow Archive; import it into Disc Manager.
+3. Configure agent presets, set alternatives and analysis rules. Run the analysis and review the results.
+4. Export decisions and select **Load latest decisions** in Suite.
+5. Optionally install Tesseract using the in-app OCR setup. Start Smart Auto and browse your discs. For Game Bar, open Win+G, pin the Disc Assistant widget and enable **Click-through** using the mouse icon. Suite reports the pin and click-through state when the updated widget is running.
 
-Tesseract OCR is only required for Smart Auto, not for Disc Manager.
+See the [full Quick Start](QUICK_START.md) for installation, certificate and OCR details.
 
 ## What it does
-- Import a compatible Hollow Archive inventory JSON (Hollow Archive is a separate tool and is not included).
-- Configure character presets, 4-piece/2-piece set alternatives, owned/wanted preset groups and weighted stat priorities; use team context where supported.
-- Analyze S-rank discs, show actual and potential rolls, classify results and suggest which discs deserve locking, keeping or manual review.
-- Save projects, settings and exports locally; load the latest decision export into the desktop Suite.
-- Optional Xbox Game Bar widget or native window: automatically recognize the currently displayed disc using screen capture and OCR, then display the matching recommendation. **You press Lock/Discard yourself. No automatic dismantling, key presses or mouse clicks.**
 
-The browser UI is local; it is not a hosted service. No HoYoverse account login is needed by Disc Suite. Optional artwork and game-data refresh requests use third-party sites. See [PRIVACY.md](PRIVACY.md).
+![Disc analysis and live review](docs/art/features.svg)
 
-## Download and setup
-**Version 0.1.5 — beta.** Download the Windows x64 setup from [Releases](../../releases). Verify the SHA-256 and read [QUICK_START.md](QUICK_START.md). The optional live overlay requires a separate Tesseract OCR installation; the Manager works without it. The installer is unsigned; the optional Game Bar widget uses a self-signed publisher certificate and explicit consent. Source is provided for inspection, not as a guarantee of binary safety or game-policy compliance.
+- Custom agent presets, T1/T2/T3 priorities, weights and accepted main stats; 4pc/2pc alternatives, owned/wanted groups and team context.
+- Actual and potential roll analysis with customizable thresholds, detailed filtering, sorting and decision exports. S-rank discs supported.
+- Compact preset editor: collapsible sections, Selected only enabled by default, direct tier controls, preserved search/scroll position, clear-search button, and separate stat panels.
+- Optional live recommendations via Xbox Game Bar or a native window. Smart Auto automatically detects Inventory (B) and Agent Equipment (disc selection). Both screens use the same global decision export, not the selected agent's build. Compare and other screens are not supported.
+- Local project saving; no game login is required by Disc Suite. The app does not intentionally read game memory, inject code, send game inputs or dismantle discs. **You make every in-game decision yourself.**
 
-## Compatibility
-Windows 10/11 x64 (Windows build 19041 or newer); English game UI; designed for 16:9 at 900p, 1080p, 1440p or 2160p. Fullscreen 1080p with Game Bar has been tested on an RTX 3080 laptop in earlier beta testing. Other modes/resolutions and hardware need broader testing. Native overlay is intended for windowed mode. Game patches may change inventory layout and break OCR. S-rank discs are supported; unknown sets or ambiguous results must be reviewed manually. This is a rule-based evaluator, not a full build/DPS optimizer.
+## Appearance
 
-## Feedback
-Use GitHub Issues and [BUG_REPORT.md](BUG_REPORT.md). Include release version, Windows version, GPU, resolution, scaling, display mode, reproduction steps and sanitized logs only. Do not upload inventory files, private session URLs or account details by default.
+![12 app icon variants and three independent themes](docs/art/appearance.svg)
 
-## Important
-This is an unofficial fan-made project, not affiliated with or approved by HoYoverse or Microsoft. No guarantee of account safety or anti-cheat compatibility is made. Read the game's terms and fair-play rules before use. Never disable anti-cheat or Windows security. Always inspect recommendations before changing or dismantling a disc. Third-party names, artwork and data belong to their respective owners; see [CREDITS.md](CREDITS.md). Source licensing is stated separately by the author; do not assume an open-source license just because code is visible.
+Choose ZZZ Classic, Miyabi or Ellen Joe under Settings, independently of the twelve icon variants. The running window and shortcuts can use the selected icon; Windows may cache pinned shortcut icons (restart or repin if needed). The compiled EXE, installer and Game Bar package retain their compiled icons. Manager favicon updates on reload.
 
-Read the [beta terms](BETA_TERMS.txt) and [third-party notices](THIRD_PARTY.md). Build recipe: [BUILDING.md](BUILDING.md).
+## Compatibility and safety
+
+Windows 10/11 x64 (build 19041+), English game UI. Designed for 16:9 at 900p, 1080p, 1440p or 2160p; actual compatibility varies by hardware, screen mode and game updates. Native overlay is intended for windowed mode. Move overlays that obstruct OCR regions, including the Disc Assistant widget itself. Always review ambiguous or missing matches manually. This is a rule-based evaluator, not a full DPS optimizer.
+
+The installer is unsigned. The optional Game Bar widget requires explicit consent and UAC to trust its specific self-signed publisher certificate in LocalMachine TrustedPeople; never disable Windows security. See [Quick Start](QUICK_START.md) and [Privacy](PRIVACY.md). Analysis and OCR run locally; optional artwork and effect-data requests contact third-party services. No guarantee of anti-cheat compatibility or account safety is made. Read the game's terms and fair-play rules before use.
+
+## Roadmap
+
+![What comes next](docs/art/roadmap.svg)
+
+A future idea is an optional community preset library: share agent presets, disc-set presets, complete builds and collections, then import them as editable local copies. This is **planned, not implemented**, with no promised date. No account or inventory sharing is intended for this feature. Feedback will help decide whether it is worth building.
+
+## Feedback and source
+
+Use [GitHub Issues](https://github.com/mIsHo000/ZZZ-Disc-Suite/issues) and the [bug report guide](BUG_REPORT.md). Include app version, Windows version, GPU, resolution, scaling, display mode and sanitized logs; do not upload private inventory, session URLs or account details.
+
+Source is available for inspection; it is not an independent proof of binary safety or an open-source license grant. See [Building](BUILDING.md), [Source review](SOURCE_REVIEW.md), [Beta terms](BETA_TERMS.txt), [Third-party notices](THIRD_PARTY.md), [Credits](CREDITS.md) and [Privacy](PRIVACY.md). ZZZ Disc Suite is not affiliated with or endorsed by HoYoverse or Microsoft. Game artwork, names and data belong to their respective rights holders.

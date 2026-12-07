@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>ZZZ Disc Suite — Miyabi</title>
+  <circle cx="64" cy="64" r="63" fill="#101D2D"/>
+  <circle cx="64" cy="64" r="57" fill="none" stroke="#A4E8FF" stroke-width="9"/>
+  <path d="M37 33 A41 41 0 0 1 91 33 M37 95 A41 41 0 0 0 91 95" fill="none" stroke="#477DAB" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(-5 -5) scale(1.08)">
+    <path d="M34 51 H51 L50 55 L38 72 H48 L47 77 H28 L29 73 L41 56 H33 Z M57 51 H74 L73 55 L61 72 H71 L70 77 H51 L52 73 L64 56 H56 Z M80 51 H97 L96 55 L84 72 H94 L93 77 H74 L75 73 L87 56 H79 Z" fill="#F0F7FF"/>
+  </g>
+</svg>

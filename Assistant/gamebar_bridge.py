@@ -1,6 +1,7 @@
 """Local-only verdict mailbox. No game handles, sockets or elevated privileges."""
 import json
 import logging
+import math
 import os
 import subprocess
 import tempfile
@@ -86,3 +87,32 @@ class Bridge:
         return False
     def clear(self):
         self.result=None;self.dirty=True;return self.flush()
+
+
+STATE_FILENAME = 'widget-state-v1.json'
+STATE_MAX_AGE_MS = 3500
+
+def read_widget_state(verdict_path, now_ms=None):
+    """Return a fresh reported state, or None; never infer settings from old data."""
+    if verdict_path is None:return None
+    try:
+        with Path(verdict_path).with_name(STATE_FILENAME).open('rb') as f:
+            raw=f.read(4097)
+        if len(raw)>4096:return None
+        state=json.loads(raw)
+        if not isinstance(state,dict) or type(state.get('version')) not in (int,float) or state['version']!=1:return None
+        ts=state.get('timestamp_ms')
+        if type(ts) not in (int,float) or not math.isfinite(ts):return None
+        age=(time.time()*1000 if now_ms is None else now_ms)-ts
+        if not -250<=age<=STATE_MAX_AGE_MS:return None
+        if type(state.get('click_through')) is not bool or type(state.get('pinned')) is not bool:return None
+        return state['pinned'],state['click_through']
+    except (OSError,ValueError,TypeError,OverflowError,RecursionError):return None
+
+def widget_state_message(state):
+    if state is None:return ('unknown','Game Bar status unknown — open or update the Disc Assistant widget.')
+    pinned,enabled=state
+    if not pinned and not enabled:return ('warning','Widget not pinned · Game Bar click-through disabled.')
+    if not pinned:return ('warning','Click-through enabled · Pin the Disc Assistant widget.')
+    if not enabled:return ('warning','Game Bar click-through disabled — pinned widgets may block game clicks.')
+    return ('ready','Game Bar ready — widget pinned · Click-through enabled.')

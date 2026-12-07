@@ -27,12 +27,17 @@ class CaptureWorker:
         if self.win.region()[0]!=region:return generation,region,None,self.clock()
         im=normalize(self.capture.grab(region));captured=self.clock()
         if self.win.region()[0]!=region:return generation,region,None,self.clock()
+        im.info.pop("equipment_offset",None)
         scores=self.gate.scores(im)
         backend=self.capture.backend
         msg='Game detected';diag=''
         if not self.gate.full_match(scores):
-            diag=f'Panel gate scores (Main Stat, Sub-Stats, View): {scores}; backend: {backend}'
-            im=None;msg='Waiting for Drive Disc Storage (B). Capture: '+backend
+            offset=self.gate.equipment_profile(im)
+            if offset is not None:
+                im.info['equipment_offset']=offset;msg='Agent Equipment detected'
+            else:
+                diag=f'Inventory gate scores: {scores}; Agent Equipment not confirmed; backend: {backend}'
+                im=None;msg='Waiting for Drive Disc Storage (B) or Agent Equipment. Capture: '+backend
         return generation,region,(im,msg,diag,backend,self.capture.fallback_reason,self.capture.dxgi_missing),captured
     def poll(self,region):
         if self.closed:return None

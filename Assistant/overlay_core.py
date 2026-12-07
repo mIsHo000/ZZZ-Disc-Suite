@@ -5,6 +5,7 @@ from collections import OrderedDict
 import hashlib, io, os, subprocess, sys, re
 from disc_assistant import BOXES, Index, signature, parse_text, client_image, fraction, norm, ROLLS, STATS, SET_NAMES
 from decimal import Decimal
+import equipment_profile as equipment
 
 FULL_SIZE=(1920,1080)
 SUPPORTED=((1600,900),(1920,1080),(2560,1440),(3840,2160))
@@ -31,6 +32,9 @@ class ScreenGate:
             for x1,y1,x2,y2 in ANCHORS:
                 h=y2-y1;w=x2-x1
                 self.templates.append(mask_image(a,(0,y,w,y+h),100));y+=h
+        self.equipment=equipment.EquipmentGate()
+    def equipment_profile(self,im):
+        return self.equipment.detect(im)
     def scores(self,im):
         return [similarity(t,mask_image(im,b,100)) for t,b in zip(self.templates,ANCHORS)]
     def matches(self,im):
@@ -49,6 +53,8 @@ def title_crop(im):
     return crop.point([0]*185+[255]*71)
 
 def fingerprint(im):
+    if "equipment_offset" in im.info:
+        return (Image.new("L",(1,1),255),)+equipment.crops(im,im.info["equipment_offset"],True)
     return (title_crop(im),)+tuple(mask_image(im,b,145) for b in IDENTITY_BOXES[1:])
 
 def exact_key(parts):
@@ -58,6 +64,7 @@ def exact_key(parts):
 
 def same_selection(a,b):
     if a is None or b is None:return a is b
+    if len(a)!=len(b) or any(x.size!=y.size for x,y in zip(a,b)):return False
     # Compare each row to the stable reference, not the previous frame. Only tiny
     # pixel differences are allowed; never ignore an entire stat/number change.
     for x,y in zip(a,b):
@@ -119,9 +126,12 @@ class Selection:
 def ocr_identity(im,exe,variant=0):
     # Exclude mutable shortcut text. Compact strip, 2x first, 3x fallback.
     boxes=IDENTITY_BOXES
-    canvas=Image.new('L',(329,sum(y2-y1+8 for x1,y1,x2,y2 in boxes)),255);y=0
-    for i,box in enumerate(boxes):
-        crop=title_crop(im) if i==0 else ImageOps.grayscale(im.crop(box))
+    if "equipment_offset" in im.info:
+        crops=equipment.crops(im,im.info["equipment_offset"],variant==1)
+    else:
+        crops=tuple(title_crop(im) if i==0 else ImageOps.grayscale(im.crop(box)) for i,box in enumerate(boxes))
+    canvas=Image.new('L',(329,sum(c.height+8 for c in crops)),255);y=0
+    for crop in crops:
         if variant==0:crop=ImageOps.invert(crop)
         else:crop=ImageOps.invert(crop).point(lambda p:255 if p>175 else 0 if p<125 else p)
         canvas.paste(crop,(0,y));y+=crop.height+8
@@ -173,7 +183,8 @@ def parse_identity(text):
 
 def read_verdict(im,exe,index):
     errors=[];nomatch=None
-    if fraction(im,(1183,335,1214,365),lambda r,g,b:r>130 and g>80 and r-b>55 and g-b>35)<.10:
+    rank=equipment.rank_box(im.info["equipment_offset"]) if "equipment_offset" in im.info else (1183,335,1214,365)
+    if fraction(im,rank,lambda r,g,b:r>130 and g>80 and r-b>55 and g-b>35)<.10:
         return {'verdict':'UNREADABLE','detail':'S-rank icon not confirmed'}
     for variant in (0,1):
         text=''

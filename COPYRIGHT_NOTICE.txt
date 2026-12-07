@@ -5,3 +5,5 @@ Zenless Zone Zero, characters, artwork, icons, game data and associated intellec
 This project is not affiliated with, endorsed by, or sponsored by HoYoverse or Microsoft.
 Third-party assets are excluded from any license applying to original application source code. Online artwork can be disabled in Disc Manager settings. GachaBase and other external data sources retain their respective rights; attribution does not itself grant permission. The software does not claim ownership of those assets.
 Rights holders may contact the maintainer through the project repository about specific assets. No anti-cheat approval or account safety is guaranteed.
+
+The new ZZZ Disc Suite application mark (Assistant/app_icon.svg, .png and .ico) is an original geometric design created for this project; it is not an official HoYoverse icon. Existing third-party artwork retains its own rights.

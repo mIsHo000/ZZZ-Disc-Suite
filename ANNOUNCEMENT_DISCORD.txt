@@ -1,13 +1,17 @@
-Hey everyone! I'm looking for beta testers for **ZZZ Disc Suite**, a Drive Disc management tool I made for myself and wanted to share with other players.
+**ZZZ Disc Suite — Public Beta v0.1.14**
 
-I got tired of sorting a large inventory manually, especially when a disc could be useful for several different agents. I wanted something that would let me define my own priorities, evaluate discs consistently, and see the recommendation while browsing them in-game.
+A new update to my free Drive Disc management tool for ZZZ!
 
-The tool lets you import a compatible Hollow Archive inventory, customize character presets and stat weights, group your owned/wanted agents, analyze discs and export the decisions. An optional Game Bar widget can then recognize the disc you're viewing using screen capture/OCR and show its verdict. You still decide what to lock or mark for discard; it does not press keys, click or dismantle anything.
+- Redesigned Suite with 3 UI themes and 12 interchangeable app icons.
+- Cleaner preset editor, collapsible panels, direct tier buttons and preserved agent search.
+- Smart Auto now recognizes both Inventory (B) and Agent Equipment using the same global analysis results.
+- Live Game Bar pin/click-through status and clearer setup instructions.
 
-Everything is analyzed locally. The source is available for review, and you don't need to install developer tools. Optional online artwork/data requests go to community resources. Game Bar requires an optional beta publisher certificate; the guide explains it. This is unofficial, not endorsed by HoYoverse, and I can't guarantee anti-cheat/account safety.
+**Getting started:** Export ZOD JSON with Hollow Archive (https://github.com/davezli/hollow-archive/releases/latest), import it into Disc Manager, analyze and export decisions. Tesseract OCR is only needed for optional Smart Auto. The tool displays recommendations; it does not send game inputs or dismantle discs. Analysis and OCR run locally.
 
-I'd appreciate feedback on installation, different resolutions, OCR errors and whether the analysis is actually useful. Please report bugs through GitHub Issues and read the guide before using the tool.
+**Future idea:** a community preset library for agent presets, disc sets and complete builds. Not available yet; feedback is welcome.
 
-Smart Auto needs a separate Tesseract OCR installation; the Manager does not.
+Download, source and instructions:
+https://github.com/mIsHo000/ZZZ-Disc-Suite/releases/tag/v0.1.14
 
-Download / source / instructions: https://github.com/mIsHo000/ZZZ-Disc-Suite/releases
+Windows x64. Unsigned installer; optional widget uses a self-signed certificate. Free, non-commercial, unofficial project. Not endorsed by HoYoverse; account safety and anti-cheat compatibility cannot be guaranteed.

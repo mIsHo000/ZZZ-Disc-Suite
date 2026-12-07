@@ -1,4 +1,4 @@
-﻿
+
 [CmdletBinding()]
 param(
     [string]$InnoCompiler = "",
@@ -126,7 +126,7 @@ Run $py @(
 
 Run $py @(
     '-c',
-    "import cv2, dxcam, PIL, tkinter; print('Runtime dependencies OK')"
+    "import cv2, dxcam, PIL, tkinter, customtkinter; print('Runtime dependencies OK')"
 )
 
 # Test and package Python application
@@ -146,12 +146,20 @@ try {
         '--windowed',
         '--noupx',
         '--name', 'ZZZDiscSuite',
+        '--icon', "$root\Assistant\app_icon.ico",
         '--distpath', "$work\Dist",
         '--workpath', "$work\PyInstaller",
         '--specpath', $work,
         '--add-data', "$root\Assistant\manager.html;.",
         '--add-data', "$root\Assistant\anchors.png;.",
+        '--add-data', "$root\Assistant\equipment_anchors.png;.",
+        '--add-data', "$root\Assistant\app_icon.ico;.",
+        '--add-data', "$root\Assistant\app_icon.png;.",
+        '--add-data', "$root\Assistant\icons;icons",
+        '--add-data', "$root\Assistant\ui_icons;ui_icons",
         '--collect-all', 'dxcam',
+        '--collect-data', 'customtkinter',
+        '--hidden-import', 'PIL._tkinter_finder',
         '--hidden-import', 'cv2',
         'launcher.py'
     )
@@ -225,6 +233,13 @@ if ($pythonLicense -and (Test-Path -LiteralPath $pythonLicense)) {
 
 Copy-Item "$root\THIRD_PARTY.md" $licenses
 Copy-Item "$root\COPYRIGHT_NOTICE.txt" "$stage\Copyright.txt"
+Copy-Item "$root\Assistant\ui_icons\NOTICE.txt" "$licenses\Font-Awesome-NOTICE.txt"
+Copy-Item "$root\Assistant\ui_icons\LICENSE.txt" "$licenses\Font-Awesome-LICENSE.txt"
+Copy-Item "$root\Assistant\third_party\Roboto-LICENSE.txt" "$licenses\Roboto-LICENSE.txt"
+Run $py @(
+    "$root\Assistant\audit_ctk_fonts.py",
+    $stage
+)
 
 # Build UWP Game Bar widget
 Write-Host "`n[5/7] Building Game Bar widget..." -ForegroundColor Cyan
@@ -353,7 +368,7 @@ Run $InnoCompiler @(
     "$root\Installer.iss"
 )
 
-Get-ChildItem $out -Filter 'ZZZ_Disc_Suite_Beta_0.1.5_Setup.exe' |
+Get-ChildItem $out -Filter 'ZZZ_Disc_Suite_Beta_0.1.14_Setup.exe' |
     Get-FileHash -Algorithm SHA256 |
     Format-List
 

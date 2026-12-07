@@ -26,3 +26,6 @@ venv/
 *.zip
 
 ReleaseEvidence*/
+
+SourceExports/
+START_HERE_PL.txt

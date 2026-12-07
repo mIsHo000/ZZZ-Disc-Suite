@@ -123,7 +123,7 @@ class DeploymentTests(unittest.TestCase):
                 line=next(line for line in result.splitlines() if line.startswith('RESULT:'))
                 self.assertEqual(json.loads(line[7:]),[str(p) for p in paths[:count]])
     def test_no_downgrade(self):
-        info=wi.Bundle(self.main,b'cert',wi.EXPECTED_THUMBPRINT,'hash');inventory={'User':'Tester','Frameworks':[],'Beta':[dict(Name=wi.PACKAGE_NAME,Publisher=wi.PUBLISHER,Architecture='X64',Status='Ok',Version='0.6.7.0',FullName='newer')],'Demo':[]}
+        info=wi.Bundle(self.main,b'cert',wi.EXPECTED_THUMBPRINT,'hash');inventory={'User':'Tester','Frameworks':[],'Beta':[dict(Name=wi.PACKAGE_NAME,Publisher=wi.PUBLISHER,Architecture='X64',Status='Ok',Version='0.6.8.0',FullName='newer')],'Demo':[]}
         with patch.object(wi,'check',return_value=({'Trusted':True,'Status':'Valid'},{})),patch.object(wi,'ps',return_value=inventory) as ps:
             self.assertEqual(wi.execute(info,'install',lambda _:None),0);self.assertEqual(ps.call_count,1)
 

@@ -28,7 +28,23 @@ def build_smoke_test():
     import cv2, dxcam, numpy as np
     from PIL import Image
     import tkinter
+    import customtkinter
+    from customtkinter import CTk, CTkButton, CTkScrollableFrame
+    # Verify theme assets are in the frozen runtime, not only the build venv.
+    assert (Path(customtkinter.__file__).parent / "assets" / "themes" / "blue.json").is_file()
     from overlay_core import ScreenGate
+    from suite_storage import ASSETS
+    for name in ('app_icon.png','app_icon.ico'):
+        with Image.open(ASSETS/name) as icon:
+            icon.verify()
+    from icon_theme import THEMES, asset
+    for key in THEMES:
+        for ext in ('png','ico'):
+            with Image.open(asset(key,ext)) as icon: icon.verify()
+    from ui_glyphs import tinted
+    for name in ('gear','chevron-down','chevron-up','arrow-left','arrow-up-right-from-square','gamepad','window-maximize','play','stop'):
+        assert tinted(name,'#FFFFFF').getbbox() is not None
+    assert 'data:image/png;base64,' in (ASSETS/'manager.html').read_text(encoding='utf-8')
     x=np.array([[[1,2,3]]],dtype=np.uint8)
     assert cv2.cvtColor(x,cv2.COLOR_BGR2RGB).tolist()==[[[3,2,1]]]
     ScreenGate()

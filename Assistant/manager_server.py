@@ -1,5 +1,6 @@
 """Private browser UI: loopback only, secret per-session URL, no arbitrary file access."""
 import json, secrets, threading
+import icon_theme
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -32,7 +33,7 @@ class ManagerServer:
                 if not self.authorized(): return
                 route=self.path[len(owner.token)+2:]
                 try:
-                    if route=='': self.reply(200,owner.html.read_bytes(),'text/html; charset=utf-8')
+                    if route=='': self.reply(200,icon_theme.themed_html(owner.html.read_bytes(),icon_theme.selected()),'text/html; charset=utf-8')
                     elif route=='api/state':
                         with owner.lock: data=owner.state.read_bytes() if owner.state.exists() else b'null'
                         self.reply(200,data)

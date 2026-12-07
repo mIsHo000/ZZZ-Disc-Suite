@@ -1,16 +1,19 @@
-# ZZZ Disc Suite v0.1.5 — Public Beta
+# ZZZ Disc Suite v0.1.14 — Public Beta
 
-Local Drive Disc analysis and optional read-only live recommendations for Zenless Zone Zero.
+> [!IMPORTANT]
+> Before using Disc Suite, export your inventory using [Hollow Archive](https://github.com/davezli/hollow-archive/releases/latest) and import the ZOD JSON into Disc Manager. Hollow Archive is a separate tool and is not included. Tesseract is optional and only needed for Smart Auto; Suite includes setup instructions.
 
-- Windows x64 installer; no development tools required.
-- Browser-based Manager, configurable presets and groups, decision exports.
-- Optional Game Bar widget or native window with local OCR. No automatic dismantling or game inputs.
-- External Tesseract OCR with English data is required for Smart Auto only; the Manager works without it. Suite offers download and detection controls.
-- Improved window responsiveness, smaller installer, .NET Native widget dependencies.
-- Tested by the maintainer on Windows laptops; broader resolution and hardware coverage is welcome.
+## What's new since public beta v0.1.5
+- Redesigned Suite using CustomTkinter: three themes, twelve independent app icons, in-window Settings, improved scrolling and startup-only content fitting. Later content changes do not resize the window; scrolling appears only on overflow.
+- More compact preset editor: collapsible sections, default Selected only, separate side-by-side main-stat and substat panels, direct T1/T2/T3 buttons, preserved search and scroll position, and a clear-search button.
+- Smart Auto supports both Inventory (B) and Agent Equipment disc selection, automatically using the same global decisions. It does not identify the selected agent. Compare is unsupported.
+- Live Game Bar pin / click-through status and setup guidance. Update the optional widget to 0.6.8.0 and reopen it in Game Bar.
+- Clearer first-run Hollow Archive instructions and OCR obstruction warning. No changes to the scoring engine or decision format.
 
-Read the Quick Start, privacy notes and third-party notices in the repository. The EXE is unsigned. The optional Game Bar widget uses a self-signed publisher certificate, accepted only with consent and UAC. Verify the hash, and do not disable Windows security. Unofficial fan project; no guarantee of account safety or anti-cheat compatibility.
+## Installation and updating
+Download `ZZZ_Disc_Suite_Beta_0.1.14_Setup.exe` and verify `SHA256SUMS.txt`. Install over the existing version; local data is retained. Close Suite first and back up your projects. In Suite, click **Install / update** for Game Bar if you use it; the same publisher certificate is retained. The installer EXE is unsigned. See [Quick Start](https://github.com/mIsHo000/ZZZ-Disc-Suite/blob/main/QUICK_START.md).
 
-Report bugs via Issues; redact personal data and inventory details.
+The tool is free, non-commercial, source-available and unofficial. Review every recommendation; compatibility with game rules and anti-cheat is not guaranteed. The new Agent Equipment profile needs broader testing across resolutions and disc levels.
 
-SHA-256: `C3D2F9BEE1ED554D93BAE01DDD6F4564FA1C4A26F05F26FBB8A228B4D420AF5D`
+## Planned, not included
+Community preset sharing (agents, disc sets, builds and collections) is a future idea, not a current feature. Feedback and suggestions are welcome.

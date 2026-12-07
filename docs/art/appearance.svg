@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200" viewBox="0 0 1000 200" role="img"><title>Twelve icon variants and three independent themes: Classic, Miyabi, Ellen Joe</title><rect x="1" y="1" width="998" height="198" rx="18" fill="#141414" stroke="#363636"/><text x="22" y="35" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#F3F3F3">12 app icons  /  Independent UI themes</text><g transform="translate(23 65) scale(0.53125)">
+  <title>ZZZ Disc Suite — ZZZ Classic</title>
+  <circle cx="64" cy="64" r="63" fill="#171717"/>
+  <circle cx="64" cy="64" r="57" fill="none" stroke="#FFE126" stroke-width="9"/>
+  <path d="M37 33 A41 41 0 0 1 91 33 M37 95 A41 41 0 0 0 91 95" fill="none" stroke="#777777" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(-5 -5) scale(1.08)">
+    <path d="M34 51 H51 L50 55 L38 72 H48 L47 77 H28 L29 73 L41 56 H33 Z M57 51 H74 L73 55 L61 72 H71 L70 77 H51 L52 73 L64 56 H56 Z M80 51 H97 L96 55 L84 72 H94 L93 77 H74 L75 73 L87 56 H79 Z" fill="#FFFFFF"/>
+  </g>
+</g><g transform="translate(103 65) scale(0.53125)">
+  <title>ZZZ Disc Suite — Miyabi</title>
+  <circle cx="64" cy="64" r="63" fill="#101D2D"/>
+  <circle cx="64" cy="64" r="57" fill="none" stroke="#A4E8FF" stroke-width="9"/>
+  <path d="M37 33 A41 41 0 0 1 91 33 M37 95 A41 41 0 0 0 91 95" fill="none" stroke="#477DAB" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(-5 -5) scale(1.08)">
+    <path d="M34 51 H51 L50 55 L38 72 H48 L47 77 H28 L29 73 L41 56 H33 Z M57 51 H74 L73 55 L61 72 H71 L70 77 H51 L52 73 L64 56 H56 Z M80 51 H97 L96 55 L84 72 H94 L93 77 H74 L75 73 L87 56 H79 Z" fill="#F0F7FF"/>
+  </g>
+</g><g transform="translate(183 65) scale(0.53125)">
+  <title>ZZZ Disc Suite — Ellen Joe</title>
+  <circle cx="64" cy="64" r="63" fill="#181C24"/>
+  <circle cx="64" cy="64" r="57" fill="none" stroke="#E94755" stroke-width="9"/>
+  <path d="M37 33 A41 41 0 0 1 91 33 M37 95 A41 41 0 0 0 91 95" fill="none" stroke="#647B8F" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(-5 -5) scale(1.08)">
+    <path d="M34 51 H51 L50 55 L38 72 H48 L47 77 H28 L29 73 L41 56 H33 Z M57 51 H74 L73 55 L61 72 H71 L70 77 H51 L52 73 L64 56 H56 Z M80 51 H97 L96 55 L84 72 H94 L93 77 H74 L75 73 L87 56 H79 Z" fill="#D2F5FF"/>
+  </g>
+</g><g transform="translate(263 65) scale(0.53125)">
+  <title>ZZZ Disc Suite — Jane Doe</title>
+  <circle cx="64" cy="64" r="63" fill="#211D29"/>
+  <circle cx="64" cy="64" r="57" fill="none" stroke="#AD354D" stroke-width="9"/>
+  <path d="M37 33 A41 41 0 0 1 91 33 M37 95 A41 41 0 0 0 91 95" fill="none" stroke="#786A90" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(-5 -5) scale(1.08)">
+    <path d="M34 51 H51 L50 55 L38 72 H48 L47 77 H28 L29 73 L41 56 H33 Z M57 51 H74 L73 55 L61 72 H71 L70 77 H51 L52 73 L64 56 H56 Z M80 51 H97 L96 55 L84 72 H94 L93 77 H74 L75 73 L87 56 H79 Z" fill="#D4C1ED"/>
+  </g>
+</g><g transform="translate(343 65) scale(0.53125)">
+  <title>ZZZ Disc Suite — Yanagi</title>
+  <circle cx="64" cy="64" r="63" fill="#251D30"/>
+  <circle cx="64" cy="64" r="57" fill="none" stroke="#DC9FBE" stroke-width="9"/>
+  <path d="M37 33 A41 41 0 0 1 91 33 M37 95 A41 41 0 0 0 91 95" fill="none" stroke="#8577AD" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(-5 -5) scale(1.08)">
+    <path d="M34 51 H51 L50 55 L38 72 H48 L47 77 H28 L29 73 L41 56 H33 Z M57 51 H74 L73 55 L61 72 H71 L70 77 H51 L52 73 L64 56 H56 Z M80 51 H97 L96 55 L84 72 H94 L93 77 H74 L75 73 L87 56 H79 Z" fill="#F4E6F3"/>
+  </g>
+</g><g transform="translate(423 65) scale(0.53125)">
+  <title>ZZZ Disc Suite — Burnice</title>
+  <circle cx="64" cy="64" r="63" fill="#241C18"/>
+  <circle cx="64" cy="64" r="57" fill="none" stroke="#FF8B2B" stroke-width="9"/>
+  <path d="M37 33 A41 41 0 0 1 91 33 M37 95 A41 41 0 0 0 91 95" fill="none" stroke="#A94D32" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(-5 -5) scale(1.08)">
+    <path d="M34 51 H51 L50 55 L38 72 H48 L47 77 H28 L29 73 L41 56 H33 Z M57 51 H74 L73 55 L61 72 H71 L70 77 H51 L52 73 L64 56 H56 Z M80 51 H97 L96 55 L84 72 H94 L93 77 H74 L75 73 L87 56 H79 Z" fill="#FFE266"/>
+  </g>
+</g><g transform="translate(503 65) scale(0.53125)">
+  <title>ZZZ Disc Suite — Nicole</title>
+  <circle cx="64" cy="64" r="63" fill="#291C29"/>
+  <circle cx="64" cy="64" r="57" fill="none" stroke="#FF75B3" stroke-width="9"/>
+  <path d="M37 33 A41 41 0 0 1 91 33 M37 95 A41 41 0 0 0 91 95" fill="none" stroke="#986480" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(-5 -5) scale(1.08)">
+    <path d="M34 51 H51 L50 55 L38 72 H48 L47 77 H28 L29 73 L41 56 H33 Z M57 51 H74 L73 55 L61 72 H71 L70 77 H51 L52 73 L64 56 H56 Z M80 51 H97 L96 55 L84 72 H94 L93 77 H74 L75 73 L87 56 H79 Z" fill="#B9F68B"/>
+  </g>
+</g><g transform="translate(583 65) scale(0.53125)">
+  <title>ZZZ Disc Suite — Anby</title>
+  <circle cx="64" cy="64" r="63" fill="#19221E"/>
+  <circle cx="64" cy="64" r="57" fill="none" stroke="#ACF46C" stroke-width="9"/>
+  <path d="M37 33 A41 41 0 0 1 91 33 M37 95 A41 41 0 0 0 91 95" fill="none" stroke="#5E8B75" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(-5 -5) scale(1.08)">
+    <path d="M34 51 H51 L50 55 L38 72 H48 L47 77 H28 L29 73 L41 56 H33 Z M57 51 H74 L73 55 L61 72 H71 L70 77 H51 L52 73 L64 56 H56 Z M80 51 H97 L96 55 L84 72 H94 L93 77 H74 L75 73 L87 56 H79 Z" fill="#E6F0E8"/>
+  </g>
+</g><g transform="translate(663 65) scale(0.53125)">
+  <title>ZZZ Disc Suite — Zhu Yuan</title>
+  <circle cx="64" cy="64" r="63" fill="#15243A"/>
+  <circle cx="64" cy="64" r="57" fill="none" stroke="#488EF3" stroke-width="9"/>
+  <path d="M37 33 A41 41 0 0 1 91 33 M37 95 A41 41 0 0 0 91 95" fill="none" stroke="#607EA5" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(-5 -5) scale(1.08)">
+    <path d="M34 51 H51 L50 55 L38 72 H48 L47 77 H28 L29 73 L41 56 H33 Z M57 51 H74 L73 55 L61 72 H71 L70 77 H51 L52 73 L64 56 H56 Z M80 51 H97 L96 55 L84 72 H94 L93 77 H74 L75 73 L87 56 H79 Z" fill="#FFD05A"/>
+  </g>
+</g><g transform="translate(743 65) scale(0.53125)">
+  <title>ZZZ Disc Suite — Evelyn</title>
+  <circle cx="64" cy="64" r="63" fill="#242023"/>
+  <circle cx="64" cy="64" r="57" fill="none" stroke="#DCAD60" stroke-width="9"/>
+  <path d="M37 33 A41 41 0 0 1 91 33 M37 95 A41 41 0 0 0 91 95" fill="none" stroke="#8D7775" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(-5 -5) scale(1.08)">
+    <path d="M34 51 H51 L50 55 L38 72 H48 L47 77 H28 L29 73 L41 56 H33 Z M57 51 H74 L73 55 L61 72 H71 L70 77 H51 L52 73 L64 56 H56 Z M80 51 H97 L96 55 L84 72 H94 L93 77 H74 L75 73 L87 56 H79 Z" fill="#F4E8D0"/>
+  </g>
+</g><g transform="translate(823 65) scale(0.53125)">
+  <title>ZZZ Disc Suite — Yixuan</title>
+  <circle cx="64" cy="64" r="63" fill="#252521"/>
+  <circle cx="64" cy="64" r="57" fill="none" stroke="#E4C24A" stroke-width="9"/>
+  <path d="M37 33 A41 41 0 0 1 91 33 M37 95 A41 41 0 0 0 91 95" fill="none" stroke="#8A8974" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(-5 -5) scale(1.08)">
+    <path d="M34 51 H51 L50 55 L38 72 H48 L47 77 H28 L29 73 L41 56 H33 Z M57 51 H74 L73 55 L61 72 H71 L70 77 H51 L52 73 L64 56 H56 Z M80 51 H97 L96 55 L84 72 H94 L93 77 H74 L75 73 L87 56 H79 Z" fill="#FFF6D6"/>
+  </g>
+</g><g transform="translate(903 65) scale(0.53125)">
+  <title>ZZZ Disc Suite — ZZZ Monochrome</title>
+  <circle cx="64" cy="64" r="63" fill="#181818"/>
+  <circle cx="64" cy="64" r="57" fill="none" stroke="#EAEAEA" stroke-width="9"/>
+  <path d="M37 33 A41 41 0 0 1 91 33 M37 95 A41 41 0 0 0 91 95" fill="none" stroke="#737373" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(-5 -5) scale(1.08)">
+    <path d="M34 51 H51 L50 55 L38 72 H48 L47 77 H28 L29 73 L41 56 H33 Z M57 51 H74 L73 55 L61 72 H71 L70 77 H51 L52 73 L64 56 H56 Z M80 51 H97 L96 55 L84 72 H94 L93 77 H74 L75 73 L87 56 H79 Z" fill="#FFFFFF"/>
+  </g>
+</g><rect x="23" y="155" width="12" height="12" rx="3" fill="#FFE126" stroke="none"/><text x="44" y="167" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#B0B0B0">ZZZ Classic</text><rect x="349" y="155" width="12" height="12" rx="3" fill="#A4E8FF" stroke="none"/><text x="370" y="167" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#B0B0B0">Miyabi</text><rect x="675" y="155" width="12" height="12" rx="3" fill="#F47582" stroke="none"/><text x="696" y="167" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="18" font-weight="500" fill="#B0B0B0">Ellen Joe</text></svg>
